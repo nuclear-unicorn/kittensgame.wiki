@@ -1,0 +1,34 @@
+### Translation portal
+https://crowdin.com/project/kittensgame
+
+### General translation guide
+
+TBD.
+
+### Branches and flow
+
+
+#### master
+
+https://github.com/nuclear-unicorn/kittensgame/blob/master/res/i18n/en.json is a master file and a single source of truth for i18n.
+
+#### [translation/l10n](https://github.com/nuclear-unicorn/kittensgame/tree/translation/l10n)
+
+master->translation/l10n is a manual merge that is performed occasionally. This is what crowdin uses as data for translation.
+
+translation/l10n#en.json is used to automatically generate a list of strings: https://crowdin.com/project/kittensgame/sources/strings
+If the original string is altered or removed, all derived translations would be invalidated:
+
+<img width="974" alt="image" src="https://github.com/nuclear-unicorn/kittensgame/assets/621312/faea0f79-f038-401a-b2cd-87fd87dfe56f">
+
+#### [l10n_translation/l10n](https://github.com/nuclear-unicorn/kittensgame/tree/l10n_translation/l10n)
+
+This is a _utility_ branch that contains translated strings from crowdin. There is an automated PR to merge stuff back to translation/l10n:
+https://github.com/nuclear-unicorn/kittensgame/pull/2
+
+#### flow summary
+
+* [beta/alpha] -> master
+* master -> translation/l10n 
+* l10n_translation/l10n -> translation/l10n
+* translation/l10n -> master
